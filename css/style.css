@@ -1,0 +1,514 @@
+@charset "UTF-8";
+
+/* ==========================================================
+   色・サイズの共通設定（ここを変えるとサイト全体に反映）
+   ========================================================== */
+:root {
+  --color-text: #333333;
+  --color-accent: #e36b87;
+  --color-pink-bg: #ffe5e5;
+  --color-dark: #272727;
+  --color-white: #ffffff;
+  --color-placeholder: #ededed;
+
+  --font-base: "Noto Sans JP", sans-serif;
+
+  --content-width: 1182px;
+  --section-padding-y: 96px;
+  --section-padding-x: 129px;
+  --radius: 16px;
+
+  --header-height: 178px;
+}
+
+/* ==========================================================
+   リセット・ベース
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-weight: 400;
+  color: var(--color-text);
+  background: var(--color-white);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================
+   ヘッダー
+   ========================================================== */
+.header {
+  background: var(--color-dark);
+  height: var(--header-height);
+  padding: 70px 72px 0;
+}
+
+.header__menu {
+  display: flex;
+  gap: 64px;
+}
+
+.header__link {
+  color: var(--color-white);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.header__link:hover {
+  opacity: 0.7;
+}
+
+/* ==========================================================
+   メインビジュアル
+   ========================================================== */
+.hero {
+  position: relative;
+  height: 946px;
+  overflow: hidden;
+  background: var(--color-placeholder);
+}
+
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+}
+
+.hero__title {
+  position: absolute;
+  top: 341px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: var(--color-text);
+  font-weight: 900;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.hero__title-main {
+  display: block;
+  font-size: 64px;
+}
+
+.hero__title-sub {
+  display: block;
+  font-size: 24px;
+}
+
+/* ==========================================================
+   セクション共通
+   ========================================================== */
+.section {
+  padding: var(--section-padding-y) var(--section-padding-x);
+}
+
+.section--pink {
+  background: var(--color-pink-bg);
+}
+
+.section__inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.section__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section__label {
+  color: var(--color-accent);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.section__title {
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.section__lead {
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.section__lead--large {
+  font-size: 22px;
+}
+
+/* ==========================================================
+   ぬい活とは：3つの特徴カード
+   ========================================================== */
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feature-card__title {
+  color: var(--color-accent);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.feature-card__text {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* ==========================================================
+   ぬい活用語
+   ========================================================== */
+.glossary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.glossary__item {
+  background: var(--color-white);
+  border: 2px solid var(--color-pink-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.glossary__word {
+  color: var(--color-accent);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.glossary__desc {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ==========================================================
+   スタートガイド
+   ========================================================== */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.step {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  padding: 32px 40px;
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.step__num {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.step__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step__title {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.step__text {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.step__point {
+  color: var(--color-accent);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* ==========================================================
+   ギャラリー
+   ========================================================== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.gallery__item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gallery__img {
+  width: 100%;
+  aspect-ratio: 378 / 280;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--color-placeholder);
+}
+
+.gallery__caption {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   マナー
+   ========================================================== */
+.manners {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.manners__item {
+  display: flex;
+  gap: 16px;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.manners__item::before {
+  content: "♡";
+  flex-shrink: 0;
+  color: var(--color-accent);
+  font-weight: 900;
+}
+
+/* ==========================================================
+   よくある質問
+   ========================================================== */
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq__item {
+  background: var(--color-white);
+  border: 2px solid var(--color-pink-bg);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq__q {
+  color: var(--color-accent);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.faq__a {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* ==========================================================
+   フッター
+   ========================================================== */
+.footer {
+  background: var(--color-dark);
+  color: var(--color-white);
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.footer__logo {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.footer__sub {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   レスポンシブ（デザインはPC版のみなので仮の調整）
+   ========================================================== */
+@media (max-width: 1200px) {
+  :root {
+    --section-padding-x: 48px;
+  }
+
+  .glossary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding-y: 64px;
+    --section-padding-x: 20px;
+    --header-height: auto;
+  }
+
+  .header {
+    padding: 20px;
+  }
+
+  .header__menu {
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  .header__link {
+    font-size: 18px;
+  }
+
+  .hero {
+    height: 70vh;
+    min-height: 420px;
+  }
+
+  .hero__title {
+    top: 30%;
+  }
+
+  .hero__title-main {
+    font-size: 40px;
+  }
+
+  .hero__title-sub {
+    font-size: 16px;
+  }
+
+  .section__inner {
+    gap: 32px;
+  }
+
+  .section__title {
+    font-size: 28px;
+  }
+
+  .section__lead,
+  .section__lead--large {
+    font-size: 16px;
+  }
+
+  .feature-list,
+  .glossary,
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .step {
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .step__num {
+    width: 64px;
+    height: 64px;
+    font-size: 14px;
+  }
+
+  .step__title {
+    font-size: 22px;
+  }
+
+  .step__text {
+    font-size: 16px;
+  }
+
+  .manners {
+    padding: 24px;
+  }
+
+  .manners__item {
+    font-size: 16px;
+    gap: 12px;
+  }
+
+  .faq__q {
+    font-size: 18px;
+  }
+
+  .faq__a {
+    font-size: 16px;
+  }
+}
